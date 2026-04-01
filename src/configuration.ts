@@ -2,6 +2,8 @@ import { Configuration, App } from '@midwayjs/core';
 import * as koa from '@midwayjs/koa';
 import * as validate from '@midwayjs/validate';
 import * as info from '@midwayjs/info';
+import * as jwt from '@midwayjs/jwt';
+import * as redis from '@midwayjs/redis';
 import { join } from 'path';
 // import { DefaultErrorFilter } from './filter/default.filter';
 // import { NotFoundFilter } from './filter/notfound.filter';
@@ -11,6 +13,8 @@ import { ReportMiddleware } from './middleware/report.middleware';
   imports: [
     koa,
     validate,
+    jwt,
+    redis,
     {
       component: info,
       enabledEnvironment: ['local'],
